@@ -1,0 +1,22 @@
+import type { Product } from "../types/product";
+import { ProductCard } from "./productcard";
+import "C:/Users/schin/react-ecommerce/src/components/ProductList.css";
+
+type ProductListProps = {
+  products: Product[];
+  onProductClick: (id: string) => void;
+};
+
+export function ProductList({ products, onProductClick }: ProductListProps) {
+  return (
+    <div className="product-grid">
+      {products.map((product) => (
+        <ProductCard
+          key={product.id}
+          product={product}
+          onClick={onProductClick}
+        />
+      ))}
+    </div>
+  );
+}

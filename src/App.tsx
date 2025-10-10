@@ -1,17 +1,14 @@
 import "./App.css";
-import { ProductCard } from "./components/productcard";
+import { ProductList } from "./components/ProductList";
 import { mockProducts } from "./data/products";
 
 function App() {
-  const { id, name, price, photos } = mockProducts[0];
+  const handleCardClick = (id: string) => console.log("Clicked:", id)
 
   return (
-    <ProductCard
-      id={id}
-      name={name}
-      price={price}
-      image={photos[0]}
-      onClick={(id) => console.log("Clicked:", id)}
+    <ProductList
+      products={mockProducts}
+      onProductClick={handleCardClick}
     />
   );
 }
