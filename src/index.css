@@ -5,7 +5,7 @@
 
   color-scheme: light dark;
   color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  background-color: #ffffff;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -65,4 +65,23 @@ button:focus-visible {
   button {
     background-color: #f9f9f9;
   }
+}
+
+.product-card {
+  border-radius: 20px;
+  padding: 16px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  color: #000000;
+  background-color: #f3f3f3;
+}
+
+.product-card:hover {  
+  border: 1px solid #ddd;
+  transform: translateY(-4px); /* Lifts the card up */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); /* Adds shadow */
+  cursor: pointer; /* Shows it's clickable */
+}
+
+.photo-container {
+  border-radius: 20px;
 }
