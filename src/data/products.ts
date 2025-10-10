@@ -4,7 +4,7 @@ export const mockProducts: Product[] = [
   {
     id: "t-shirt-001",
     name: "T-shirt WOW",
-    price: 29.99,
+    price: 30,
     photos: [
       "https://images.unsplash.com/photo-1713881842156-3d9ef36418cc?q=80&w=388&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "/images/t-shirt-001-2.jpg",

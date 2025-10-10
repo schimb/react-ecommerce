@@ -1,21 +1,23 @@
-export function ProductCard({
-  name,
-  price,
-  photos,
-  onClick,
-}: {
+type ProductCardProps = {
+  id: string;
   name: string;
   price: number;
-  photos: string;
-  onClick: () => void;
-}) {
+  image: string;
+  onClick?: (id: string) => void;
+};
+
+export function ProductCard({
+  id,
+  name,
+  price,
+  image,
+  onClick,
+}: ProductCardProps) {
   return (
-    <div className="product-card" onClick={onClick}>
-      <div className="photo-container">
-        <img src={photos} alt={name} />
-      </div>
+    <div className="product-card" onClick={() => onClick?.(id)}>
+      <img className="product-image" src={image} alt={name} />
       <h3>{name}</h3>
-      <h2 style={{ fontWeight: "bold" }}>{`$ ${price}`}</h2>
+      <h2 style={{ fontWeight: "bold" }}>{`$ ${price.toFixed(2)}`}</h2>
     </div>
   );
 }

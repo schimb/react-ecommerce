@@ -4,14 +4,14 @@ import { mockProducts } from "./data/products";
 
 function App() {
   const { id, name, price, photos } = mockProducts[0];
-  const handleClick = () => console.log(id);
 
   return (
     <ProductCard
+      id={id}
       name={name}
       price={price}
-      photos={photos[0]}
-      onClick={handleClick}
+      image={photos[0]}
+      onClick={(id) => console.log("Clicked:", id)}
     />
   );
 }
