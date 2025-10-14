@@ -1,5 +1,5 @@
 import type { Product } from "../types/product";
-import { ProductCard } from "./productcard";
+import { ProductCard } from "./ProductCard";
 import "C:/Users/schin/react-ecommerce/src/components/ProductList.css";
 
 type ProductListProps = {
