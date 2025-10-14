@@ -18,11 +18,17 @@ function cartReducer(cart: Cart, action: CartActions) {
     case "ADD_ITEM": {
       const existingItem = cart[action.product.id];
       if (!existingItem) {
+        console.log(`Adding ${action.product.name}. Current Quantity: ${1}`);
         return {
           ...cart,
           [action.product.id]: { product: action.product, quantity: 1 },
         };
       }
+      console.log(
+        `Adding ${action.product.name}. Current Quantity: ${
+          cart[action.product.id].quantity + 1
+        }`
+      );
       return {
         ...cart,
         [action.product.id]: {
@@ -40,10 +46,18 @@ function App() {
 
   const addToCart = (product: Product) => {
     dispatch({ type: "ADD_ITEM", product });
+    console.log(`Added ${product.id}`);
   };
 
   return (
-    <ProductList products={mockProducts} onProductClick={handleCardClick} />
+    <div>
+      {`Added Items: ${Object.keys(cart).length}`}
+      <ProductList
+        products={mockProducts}
+        onProductClick={handleCardClick}
+        onAddToCart={addToCart}
+      />
+    </div>
   );
 }
 
