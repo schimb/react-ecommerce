@@ -19,7 +19,14 @@ export function ProductCard({
       <img className="product-image" src={photos[0]} alt={name} />
       <h3>{name}</h3>
       <h2 style={{ fontWeight: "bold" }}>{`$ ${price.toFixed(2)}`}</h2>
-      <button onClick={() => onAddToCart(product)}>Add</button>
+      <button
+        onClick={(e) => {
+          e.stopPropagation();
+          onAddToCart(product);
+        }}
+      >
+        Add
+      </button>
     </div>
   );
 }
