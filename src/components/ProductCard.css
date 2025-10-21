@@ -1,4 +1,8 @@
 .product-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
   border-radius: 20px;
   padding-bottom: 16px;
   transition: transform 0.2s, box-shadow 0.2s;
@@ -15,5 +19,31 @@
 
 .product-image {
   border-radius: 20px 20px 0px 0px;
+  max-height: 400px;
   width: 100%;
+  padding-bottom: 8px;
+}
+
+button {
+  padding: 8px;
+  width: 80%;
+  border-radius: 100px;
+  border: solid 1px #c9c9c9;
+}
+
+button:hover {
+  background-color: #000000;
+  font-weight: bold;
+  color: white;
+}
+
+.product-card-name {
+  font-weight: 500;
+  font-size: 16px;
+}
+
+.product-card-price {
+  font-weight: 700;
+  font-size: 18px;
+  padding-bottom: 14px;
 }

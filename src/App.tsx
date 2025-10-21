@@ -3,15 +3,9 @@ import "./App.css";
 import { ProductList } from "./components/ProductList";
 import { mockProducts } from "./data/products";
 import type { Product } from "./types/product";
-
-type Cart = {
-  [productId: string]: {
-    product: Product;
-    quantity: number;
-  };
-};
-
-type CartActions = { type: "ADD_ITEM"; product: Product };
+import type { Cart, CartActions } from "./types/cart";
+import { CartComp } from "./components/CartComp";
+import "./App.css";
 
 function cartReducer(cart: Cart, action: CartActions) {
   switch (action.type) {
@@ -43,20 +37,18 @@ function App() {
   };
 
   return (
-    <div>
-      <header
-        style={{
-          padding: "20px",
-          textAlign: "center",
-        }}
-      >
-        <h2>Shopping Cart: {Object.keys(cart).length} items</h2>
-      </header>
-      <ProductList
-        products={mockProducts}
-        onProductClick={handleCardClick}
-        onAddToCart={addToCart}
-      />
+    <div className="land-page">
+      <div className="products-page">
+        <ProductList
+          products={mockProducts}
+          onProductClick={handleCardClick}
+          onAddToCart={addToCart}
+        />
+      </div>
+      <div className="cart-page">
+        <span className="cart-page-title">Your Cart:</span>
+        <CartComp cart={cart} />
+      </div>
     </div>
   );
 }

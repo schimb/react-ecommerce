@@ -1,5 +1,5 @@
 import type { Product } from "../types/product";
-import "C:/Users/schin/react-ecommerce/src/components/ProductCard.css";
+import "./ProductCard.css";
 
 type ProductCardProps = {
   product: Product;
@@ -17,15 +17,15 @@ export function ProductCard({
   return (
     <div className="product-card" onClick={() => onClick?.(id)}>
       <img className="product-image" src={photos[0]} alt={name} />
-      <h3>{name}</h3>
-      <h2 style={{ fontWeight: "bold" }}>{`$ ${price.toFixed(2)}`}</h2>
+      <span className="product-card-name">{name}</span>
+      <span className="product-card-price">{`$ ${price.toFixed(2)}`}</span>
       <button
         onClick={(e) => {
           e.stopPropagation();
           onAddToCart(product);
         }}
       >
-        Add
+        Add to Cart
       </button>
     </div>
   );

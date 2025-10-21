@@ -1,0 +1,17 @@
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.cart-item-image {
+  width: 20%;
+  border-radius: 8px;
+}
+
+.product-cart-subtotal{
+  font-weight: 700;
+  font-size: 14px;
+}
