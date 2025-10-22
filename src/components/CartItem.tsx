@@ -22,9 +22,9 @@ export function CartItem({
         alt={item.product.name}
       />
 
-      <div className="product-details">
-        <div className="product-title">
-          <span className="product-name">{item.product.name}</span>
+      <div className="item-details">
+        <div className="item-header">
+          <span className="item-name">{item.product.name}</span>
           <button
             className="remove-button"
             onClick={(e) => {
@@ -43,7 +43,7 @@ export function CartItem({
           </button>
         </div>
 
-        <div className="order-info">
+        <div className="qty-controls">
           <div>
             <button
               className="qty-button"

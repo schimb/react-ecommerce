@@ -3,19 +3,19 @@
   flex-direction: row;
 }
 
-.product-details {
+.item-details {
   display: flex;
   flex-direction: column;
   padding-top: 16px;
   width: 100%;
 }
 
-.product-name {
+.item-name {
   font-weight: 700;
   font-size: 16px;
 }
 
-.product-title {
+.item-header {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
@@ -24,7 +24,7 @@
   margin-bottom: 16px;
 }
 
-.order-info {
+.qty-controls {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
@@ -76,6 +76,7 @@
   vertical-align: -0.125em;
   fill: rgb(193, 193, 193);
   background-color: rgb(237, 237, 237);
+  cursor: not-allowed;
 }
 
 .remove-button {
