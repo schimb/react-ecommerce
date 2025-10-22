@@ -19,7 +19,7 @@ export function ProductCard({
       <img className="product-image" src={photos[0]} alt={name} />
       <span className="product-card-name">{name}</span>
       <span className="product-card-price">{`$ ${price.toFixed(2)}`}</span>
-      <button
+      <button className="add-button"
         onClick={(e) => {
           e.stopPropagation();
           onAddToCart(product);

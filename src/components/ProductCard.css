@@ -24,14 +24,14 @@
   padding-bottom: 8px;
 }
 
-button {
+.add-button {
   padding: 8px;
   width: 80%;
   border-radius: 100px;
   border: solid 1px #c9c9c9;
 }
 
-button:hover {
+.add-button:hover {
   background-color: #000000;
   font-weight: bold;
   color: white;
@@ -39,7 +39,7 @@ button:hover {
 
 .product-card-name {
   font-weight: 500;
-  font-size: 16px;
+  font-size: 14px;
 }
 
 .product-card-price {

@@ -1,7 +1,35 @@
 .cart-item {
   display: flex;
+  flex-direction: row;
+}
+
+.product-details {
+  display: flex;
+  flex-direction: column;
+  padding-top: 16px;
+  width: 100%;
+}
+
+.product-name {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.product-title {
+  display: flex;
+  flex-direction: row;
   justify-content: space-between;
   align-items: center;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.order-info {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
   font-weight: 500;
   font-size: 14px;
 }
@@ -9,9 +37,61 @@
 .cart-item-image {
   width: 20%;
   border-radius: 8px;
+  margin-right: 20px;
 }
 
-.product-cart-subtotal{
+.product-cart-subtotal {
   font-weight: 700;
   font-size: 14px;
+}
+
+.qty-button {
+  border-radius: 6px;
+  border-width: 0px;
+  justify-items: center;
+  width: 2em;
+  height: 2em;
+  vertical-align: -0.125em;
+  background-color: rgb(229, 229, 229);
+}
+
+.qty-button:hover {
+  border-radius: 6px;
+  border-width: 0px;
+  justify-items: center;
+  width: 2em;
+  height: 2em;
+  vertical-align: -0.125em;
+  fill: #ffffff;
+  background-color: black;
+  cursor: pointer;
+}
+
+.qty-button:disabled {
+  border-radius: 6px;
+  border-width: 0px;
+  justify-items: center;
+  width: 2em;
+  height: 2em;
+  vertical-align: -0.125em;
+  fill: rgb(193, 193, 193);
+  background-color: rgb(237, 237, 237);
+}
+
+.remove-button {
+  border: 0px;
+  padding: 0;
+  fill: rgb(145, 145, 145);
+}
+
+.remove-button:hover {
+  border: 0px;
+  padding: 0;
+  fill: rgb(238, 14, 14);
+  cursor: pointer;
+}
+
+.qty-display {
+  margin-left: 14px;
+  margin-right: 14px;
 }

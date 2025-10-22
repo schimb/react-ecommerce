@@ -4,6 +4,9 @@ import "./CartComp.css";
 
 type CartProps = {
   cart: Cart;
+  onRemove: (productId: string) => void;
+  onIncrease: (productId: string) => void;
+  onDecrease: (productId: string) => void;
 };
 
 function EmptyCart() {
@@ -21,7 +24,7 @@ function EmptyCart() {
   );
 }
 
-export function CartComp({ cart }: CartProps) {
+export function CartComp({ cart, onRemove, onDecrease, onIncrease }: CartProps) {
   const isEmpty = Object.values(cart).length === 0;
 
   return (
@@ -30,12 +33,20 @@ export function CartComp({ cart }: CartProps) {
         <EmptyCart />
       ) : (
         Object.values(cart).map((item) => {
-          return <CartItem key={item.product.id} item={item} />;
+          return (
+            <CartItem
+              key={item.product.id}
+              item={item}
+              onRemove={onRemove}
+              onDecrease={onDecrease}
+              onIncrease={onIncrease}
+            />
+          );
         })
       )}
       <hr></hr>
       <span className="cart-total-text">{`Total: $${Object.values(cart)
-        .reduce((total, cur) => total + cur.product.price * cur.quantity, 0)
+        .reduce((total, item) => total + item.product.price * item.quantity, 0)
         .toFixed(2)}`}</span>
     </div>
   );

@@ -3,9 +3,17 @@ import "./CartItem.css";
 
 export type CartItemProps = {
   item: CartItem;
+  onRemove: (productId: string) => void;
+  onIncrease: (productId: string) => void;
+  onDecrease: (productId: string) => void;
 };
 
-export function CartItem({ item }: CartItemProps) {
+export function CartItem({
+  item,
+  onRemove,
+  onIncrease,
+  onDecrease,
+}: CartItemProps) {
   return (
     <div className="cart-item">
       <img
@@ -13,12 +21,72 @@ export function CartItem({ item }: CartItemProps) {
         src={item.product.photos[0]}
         alt={item.product.name}
       />
-      <p>{item.product.name}</p>
-      <p>{`Qty: ${item.quantity}`}</p>
-      <p>{`$${item.product.price.toFixed(2)}`}</p>
-      <p className="product-cart-subtotal">{`$${(
-        item.quantity * item.product.price
-      ).toFixed(2)}`}</p>
+
+      <div className="product-details">
+        <div className="product-title">
+          <span className="product-name">{item.product.name}</span>
+          <button
+            className="remove-button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onRemove(item.product.id);
+            }}
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              height="20"
+              width="20"
+              viewBox="0 0 640 640"
+            >
+              <path d="M262.2 48C248.9 48 236.9 56.3 232.2 68.8L216 112L120 112C106.7 112 96 122.7 96 136C96 149.3 106.7 160 120 160L520 160C533.3 160 544 149.3 544 136C544 122.7 533.3 112 520 112L424 112L407.8 68.8C403.1 56.3 391.2 48 377.8 48L262.2 48zM128 208L128 512C128 547.3 156.7 576 192 576L448 576C483.3 576 512 547.3 512 512L512 208L464 208L464 512C464 520.8 456.8 528 448 528L192 528C183.2 528 176 520.8 176 512L176 208L128 208zM288 280C288 266.7 277.3 256 264 256C250.7 256 240 266.7 240 280L240 456C240 469.3 250.7 480 264 480C277.3 480 288 469.3 288 456L288 280zM400 280C400 266.7 389.3 256 376 256C362.7 256 352 266.7 352 280L352 456C352 469.3 362.7 480 376 480C389.3 480 400 469.3 400 456L400 280z" />
+            </svg>
+          </button>
+        </div>
+
+        <div className="order-info">
+          <div>
+            <button
+              className="qty-button"
+              disabled={item.quantity === 1}
+              onClick={(e) => {
+                e.stopPropagation();
+                onDecrease(item.product.id);
+              }}
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                height="14"
+                width="14"
+                viewBox="0 0 640 640"
+              >
+                <path d="M96 320C96 302.3 110.3 288 128 288L512 288C529.7 288 544 302.3 544 320C544 337.7 529.7 352 512 352L128 352C110.3 352 96 337.7 96 320z" />
+              </svg>
+            </button>
+            <span className="qty-display">{item.quantity}</span>
+            <button
+              className="qty-button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onIncrease(item.product.id);
+              }}
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                height="14"
+                width="14"
+                viewBox="0 0 640 640"
+              >
+                <path d="M352 128C352 110.3 337.7 96 320 96C302.3 96 288 110.3 288 128L288 288L128 288C110.3 288 96 302.3 96 320C96 337.7 110.3 352 128 352L288 352L288 512C288 529.7 302.3 544 320 544C337.7 544 352 529.7 352 512L352 352L512 352C529.7 352 544 337.7 544 320C544 302.3 529.7 288 512 288L352 288L352 128z" />
+              </svg>
+            </button>
+          </div>
+
+          <span>{`$${item.product.price.toFixed(2)}`}</span>
+          <span className="product-cart-subtotal">{`$${(
+            item.quantity * item.product.price
+          ).toFixed(2)}`}</span>
+        </div>
+      </div>
     </div>
   );
 }
