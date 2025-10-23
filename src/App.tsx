@@ -2,6 +2,8 @@ import { useCart } from "./hooks/useCart";
 import { ProductList } from "./components/ProductList";
 import { CartComp } from "./components/CartComp";
 import { mockProducts } from "./data/products";
+import { SearchBar } from "./components/SearchBar";
+import { useState } from "react";
 import "./App.css";
 
 function App() {
@@ -13,12 +15,17 @@ function App() {
     increaseQuantity,
     decreaseQuantity,
   } = useCart();
+  const [searchTerm, setSearchTerm] = useState("");
+  const filteredProducts = mockProducts.filter((product) =>
+    product.name.toLowerCase().includes(searchTerm.toLowerCase())
+  );
 
   return (
     <div className="land-page">
       <div className="products-page">
+        <SearchBar value={searchTerm} onChange={setSearchTerm} />
         <ProductList
-          products={mockProducts}
+          products={filteredProducts}
           onProductClick={handleCardClick}
           onAddToCart={addToCart}
         />
