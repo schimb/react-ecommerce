@@ -1,9 +1,17 @@
-import { useReducer } from "react";
+import { useEffect, useReducer } from "react";
 import { cartReducer } from "../reducers/cartReducer";
 import type { Product } from "../types/product";
+import { loadFromStorage, saveToStorage } from "../utils/storage";
+import type { Cart } from "../types/cart";
 
 export function useCart() {
-  const [cart, dispatch] = useReducer(cartReducer, {});
+  const [cart, dispatch] = useReducer(cartReducer, {}, () =>
+    loadFromStorage<Cart>("cart", {})
+  );
+
+  useEffect(() => {
+    saveToStorage("cart", cart);
+  }, [cart]);
 
   const addToCart = (product: Product) => {
     dispatch({ type: "ADD_ITEM", product });
