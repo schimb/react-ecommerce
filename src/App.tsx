@@ -1,12 +1,15 @@
 import { useCart } from "./hooks/useCart";
 import { ProductList } from "./components/ProductList";
 import { CartComp } from "./components/CartComp";
-import { mockProducts } from "./data/products";
 import { SearchBar } from "./components/SearchBar";
 import { useState } from "react";
 import "./App.css";
+import { useProducts } from "./hooks/useProducts";
+import { ErrorState } from "./components/ErrorState";
+import { LoadingState } from "./components/LoadindState";
 
 function App() {
+  const { products, isLoading, error, retry } = useProducts();
   const handleCardClick = (id: string) => console.log("Clicked:", id);
   const {
     cart,
@@ -16,19 +19,29 @@ function App() {
     decreaseQuantity,
   } = useCart();
   const [searchTerm, setSearchTerm] = useState("");
-  const filteredProducts = mockProducts.filter((product) =>
+  const filteredProducts = products.filter((product) =>
     product.name.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   return (
     <div className="land-page">
       <div className="products-page">
-        <SearchBar value={searchTerm} onChange={setSearchTerm} />
-        <ProductList
-          products={filteredProducts}
-          onProductClick={handleCardClick}
-          onAddToCart={addToCart}
+        <SearchBar
+          value={searchTerm}
+          onChange={setSearchTerm}
+          disabled={isLoading}
         />
+        {error ? (
+          <ErrorState onRetry={retry} />
+        ) : isLoading ? (
+          <LoadingState />
+        ) : (
+          <ProductList
+            products={filteredProducts}
+            onProductClick={handleCardClick}
+            onAddToCart={addToCart}
+          />
+        )}
       </div>
       <div className="cart-page">
         <span className="cart-page-title">Your Cart:</span>
