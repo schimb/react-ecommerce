@@ -1,5 +1,6 @@
 import type { Product } from "../types/product";
 import "./ProductCard.css";
+import { ProductImage } from "./ProductImage";
 
 type ProductCardProps = {
   product: Product;
@@ -16,10 +17,11 @@ export function ProductCard({
 
   return (
     <div className="product-card" onClick={() => onClick?.(id)}>
-      <img className="product-image" src={photos[0]} alt={name} />
+      <ProductImage src={photos[0]} alt={name} />
       <span className="product-card-name">{name}</span>
       <span className="product-card-price">{`$ ${price.toFixed(2)}`}</span>
-      <button className="add-button"
+      <button
+        className="add-button"
         onClick={(e) => {
           e.stopPropagation();
           onAddToCart(product);

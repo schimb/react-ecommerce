@@ -9,10 +9,27 @@ export function useProducts() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    let isCancelled = false;
     fetchProducts()
-      .then(setProducts)
-      .catch(() => setError("Failed to load products"))
-      .finally(() => setIsLoading(false));
+      .then((data) => {
+        if (!isCancelled) {
+          setProducts(data);
+        }
+      })
+      .catch(() => {
+        if (!isCancelled) {
+          setError("Failed to load products");
+        }
+      })
+      .finally(() => {
+        if (!isCancelled) {
+          setIsLoading(false);
+        }
+      });
+
+    return () => {
+      isCancelled = true;
+    };
   }, []);
 
   const retry = () => {
@@ -27,10 +44,16 @@ export function useProducts() {
   return { products, isLoading, error, retry };
 }
 
-async function fetchProducts(): Promise<Product[]> {
-  await delay(2000);
+//-------------------------------------------
+// ERROR SIMULATION CONFIGURATION
+const SIMULATE_ERRORS = false;
+const ERROR_RATE = 0.1;
+//-------------------------------------------
 
-  if (Math.random() < 0.1) {
+async function fetchProducts(): Promise<Product[]> {
+  await delay(100);
+
+  if (SIMULATE_ERRORS && Math.random() < ERROR_RATE) {
     throw new Error("Network Error. Please try again.");
   }
 

@@ -6,7 +6,7 @@ type SearchProps = {
   disabled?: boolean;
 };
 
-export function SearchBar({ value, onChange, disabled }: SearchProps) {
+export function SearchBar({value, onChange, disabled }: SearchProps) {
   return (
     <input
       type="text"
